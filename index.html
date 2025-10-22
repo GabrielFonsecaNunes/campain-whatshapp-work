@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agendar consulta - Dr. Dayane</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f7f9fa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      flex-direction: column;
+      text-align: center;
+      color: #333;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    a {
+      background-color: #25D366;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 18px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: background 0.2s;
+    }
+    a:hover {
+      background-color: #1ebe5b;
+    }
+    p {
+      margin-top: 30px;
+      font-size: 14px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+  <h1>Olá! 😊</h1>
+  <p>Clique abaixo para agendar sua consulta com a Dr. Dayane pelo WhatsApp:</p>
+  <a id="whatsappLink" target="_blank">Falar pelo WhatsApp</a>
+
+  <p>Se não abrir automaticamente, o botão acima também funciona.</p>
+
+  <script>
+    // Detecta se o usuário está em um dispositivo móvel
+    const isMobile = /Android|iPhone|iPad|iPod|Windows Phone/i.test(navigator.userAgent);
+
+    // Número e mensagem
+    const phone = "5511957451760";
+    const message = encodeURIComponent("Oi, Dr. Dayane! Gostaria de agendar uma avaliação para consulta com você.");
+
+    // Escolhe o link adequado
+    const link = isMobile
+      ? `https://wa.me/${phone}?text=${message}`
+      : `https://web.whatsapp.com/send?phone=${phone}&text=${message}`;
+
+    // Atualiza o link do botão
+    document.getElementById("whatsappLink").href = link;
+
+    // Redirecionamento automático após 2 segundos
+    setTimeout(() => {
+      window.location.href = link;
+    }, 2000);
+  </script>
+</body>
+</html>
